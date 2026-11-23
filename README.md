@@ -112,21 +112,19 @@ Each folder holds 40 files, one per combination of `n`, `p` and `VE`. Each file 
 -->
 
 
-## Main functions
+## Main functions and repo structure
 
 | Function | File | Purpose |
 |---|---|---|
-| `fast_fa(y, X, num_factors)` | `fast_fa.R` | Fits the FA model: OLS for the regression coefficients, maximum likelihood (`factanal`) for the loadings and uniquenesses, corner constraint with positive diagonal loadings, and BLUP factor scores. `X` holds the covariates; `fast_fa()` adds the intercept column itself. Returns `Bhat`, `Lambdahat`, `Psihat` and `Fhat`. |
-| `fast_fa_p_larger_n(y, X, num_factors)` | `fast_fa.R` | Alternative fitter that maximises the FA likelihood directly with `nlminb`, suited to settings with more responses than units. |
-| `MSE_multilde_vec2(C_list, X, Lambda, Psi, Kappa_list, use_g1, use_g2)` | `PMSE_functions.R` | List of `d × d` PMSE matrices, one per multidimensional target `l`, using G1, G2 or both. |
+| `fast_fa(y, X, num_factors)` | `fast_fa.R` | Fast fitting FA model function. Note `X` should not contain intercept column, as the function automatically adds this. Returns `Bhat`, `Lambdahat` (with corner constraints imposed), `Psihat` and `Fhat`. |
+| `fast_fa_p_larger_n(y, X, num_factors)` | `fast_fa.R` | Alternative slower fit function that maximises the FA likelihood directly; suited to settings with more responses than units. |
 | `MSE_mutilde2(C, X, Lambda, Psi, Kappa, use_g1, use_g2)` | `PMSE_functions.R` | PMSE values for scalar targets (`d = 1`), one per column of `C` and `Kappa`. |
-| `Get_PIs_joint(Lambda, B, X, C_list, Kappa_list, VE, ...)` | `SPR_Functions.R` | Simulates one dataset from the FA model, fits it, and returns the coverage, critical values and volumes of the BS, MC, BO and pointwise regions (one row per target). |
-| `ellipsoid_volume(Sigma, c)` | `SPR_Functions.R` | Volume of the ellipsoid `{x : (x - mu)' Sigma^{-1} (x - mu) <= c^2}`. |
+| `MSE_multilde_vec2(C_list, X, Lambda, Psi, Kappa_list, use_g1, use_g2)` | `PMSE_functions.R` | List of `d × d` PMSE matrices, one per multidimensional target `l`, using G1, G2 or both. |
+| `Get_PIs_joint(Lambda, B, X, C_list, Kappa_list, VE, ...)` | `SPR_Functions.R` | Simulates one dataset from the FA model, fits it, and returns the coverage, critical values and volumes of the BS, MC, BO and pointwise regions. |
+<!--| `ellipsoid_volume(Sigma, c)` | `SPR_Functions.R` | Volume of the ellipsoid `{x : (x - mu)' Sigma^{-1} (x - mu) <= c^2}`. |-->
 
-Targets are specified through the design matrices of equation (2.3): `C_list[[l]]` (`pq × d`) multiplies the regression coefficients and `Kappa_list[[l]]` (`nm × d`) multiplies the vectorised factor scores `f = (f_11, ..., f_n1, f_12, ..., f_nm)`.
+Mixed parameter targets are specified through the design matrices as given in equation (2.3) of the manuscript. That is, `C_list[[l]]` (`pq × d`) multiplies the regression coefficients, and `Kappa_list[[l]]` (`nm × d`) multiplies the vectorised factor scores `f = (f_11, ..., f_n1, f_12, ..., f_nm)`.
 
-
-## Folder structure
 
 ```
 code-SPFAM/
