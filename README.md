@@ -11,6 +11,39 @@ The code fits factor analytic (FA) models, computes prediction mean squared erro
 | BO | Bonferroni SPR, Section 4.2 |
 | CPR / PPR | Pointwise prediction region, Section 2.1 |
 
+## Getting started
+
+The following packages are required to run the functions in this repo:
+
+```r
+install.packages(c(
+  "tidyverse", "Matrix", "mvtnorm", "here",
+  "doParallel", "foreach",
+  "ggh4x", "ggforce", "patchwork", "scales"
+))
+```
+
+Afterwards, users are advised to start with the application to the coffee bean quality example, or alternative consider the simulation examples below.
+
+### Coffee bean application (Section 6)
+
+The raw data can be found in `applications/Coffee_Qlty_By_Country.csv`, which contains `n = 34` countries and country-level average ratings of the `p = 9` sensory attributes of coffee bean quality: `AVG_Aroma`, `AVG_Flavor`, `AVG_Aftertaste`, `AVG_Acidity`, `AVG_Body`, `AVG_Balance`, `AVG_Uniformity`, `AVG_Clean.Cup` and `AVG_Sweetness` xThe ratings originate from the [Coffee Quality Institute database](https://www.kaggle.com/datasets/adampq/coffee-quality-with-locations-of-origin?resource=download).
+
+The following scripts are available:
+- `coffee-bean-visualisation.R`  -- This constructs exploratory plots (Figure 2).
+- `coffee-bean-application1Lvs.R` -- This fits a one factor `m = 1` FA model and generates the corresponding prediction regions (Figure 3).
+- `coffee-bean-application-joint.R` -- This fits a two-factor `m = 2` FA model and generates the corresponding prediction regions (Figure 4).
+
+Both model scripts use an intercept-only design, `B = 10,000` bootstrap samples, the leading PMSE term `G1` and nominal level 0.95. After fitting, the main objects of interest include:
+- `est_VE`: the estimated proportion of variance explained;
+- `Lambdahat`: the estimated loading matrix;
+- `result` (one-factor script): predicted factor score, pointwise interval and bootstrap simultaneous interval for each country;
+- `muhat_mat` and `joint_region_df` (two-factor script): predicted bivariate factor scores and the ellipse parameters of the pointwise and bootstrap simultaneous regions for each country.
+
+
+
+
+
 ## Folder structure
 
 ```
@@ -31,28 +64,6 @@ code-SPFAM/
 │   └── coffee-bean-application-joint.R  # Two-factor model, Figure 4
 └── plots-manuscript/                    # All figures are saved here (created by the scripts)
 ```
-
-## Getting started
-
-The following packages are required to run the functions in this repo:
-
-```r
-install.packages(c(
-  "tidyverse", "Matrix", "mvtnorm", "here",
-  "doParallel", "foreach",
-  "ggh4x", "ggforce", "patchwork", "scales"
-))
-```
-
-Afterwards, users are advised to start with the application to the coffee bean quality example:
-
-```r
-setwd("path/to/code-SPFAM")
-source("applications/coffee-bean-visualisation.R")
-```
-
-or alternative consider the simulation examples below.
-
 
 ## Simulation study (Section 5 and SM Section S3)
 
@@ -127,24 +138,6 @@ Each folder holds 40 files, one per combination of `n`, `p` and `VE`. Each file 
 | `L` | Number of prediction targets (`n`) |
 | `Method` | `BS`, `MC`, `BO` or `CPR` |
 | `ECP`, `AV`, `AVV` | Performance metrics described above |
-
-## Coffee bean application (Section 6)
-
-`applications/Coffee_Qlty_By_Country.csv` has one row per country (n = 34). The columns `AVG_Aroma`, `AVG_Flavor`, `AVG_Aftertaste`, `AVG_Acidity`, `AVG_Body`, `AVG_Balance`, `AVG_Uniformity`, `AVG_Clean.Cup` and `AVG_Sweetness` are the country-level average ratings of the p = 9 sensory attributes and form the response matrix. `Rec_Cnt` gives the number of rated coffee samples per country. The ratings originate from the [Coffee Quality Institute database](https://www.kaggle.com/datasets/adampq/coffee-quality-with-locations-of-origin?resource=download).
-
-| Script | Model | Output (in `plots-manuscript/`) | Figure |
-|---|---|---|---|
-| `coffee-bean-visualisation.R` | Exploratory plots | `raw_coffee_quality_visualisation.pdf` | Figure 2 |
-| `coffee-bean-application1Lvs.R` | One factor (m = 1) | `coffee_application_combined_d1.pdf` | Figure 3 |
-| `coffee-bean-application-joint.R` | Two factors (m = 2) | `coffee_application_combined_joint.pdf` | Figure 4 |
-
-Both model scripts use an intercept-only design, `B = 10,000` bootstrap samples, the leading PMSE term G1 and nominal level 0.95 (seeds 123 and 42 respectively). Useful objects after running them:
-
-- `est_VE`: the estimated proportion of variance explained;
-- `Lambdahat`: the estimated loading matrix;
-- `cv_BS`: the bootstrap SPR critical value;
-- `result` (one-factor script): predicted factor score, pointwise interval and bootstrap simultaneous interval for each country;
-- `muhat_mat` and `joint_region_df` (two-factor script): predicted bivariate factor scores and the ellipse parameters of the pointwise and bootstrap simultaneous regions for each country.
 
 ## Main functions
 
