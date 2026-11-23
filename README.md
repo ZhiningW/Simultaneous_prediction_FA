@@ -1,6 +1,6 @@
 # Simultaneous Prediction Regions for Latent Variables in Factor Analytic Models
 
-R code accompanying the paper *Simultaneous Prediction for Latent Variables in Factor Analytic Models* (Wang, Hui, Tanaka and Welsh).
+`R` code accompanying the manuscript *Simultaneous Prediction for Latent Variables in Factor Analytic Models* (Wang, Hui, Tanaka and Welsh), currently in preparation. 
 
 The code fits factor analytic (FA) models, computes prediction mean squared error (PMSE) matrices for general mixed parameters, and constructs four kinds of prediction regions:
 
@@ -32,9 +32,9 @@ code-SPFAM/
 └── plots-manuscript/                    # All figures are saved here (created by the scripts)
 ```
 
-## Requirements
+## Getting started
 
-The code was developed with R 4.5. Install the packages with:
+The following packages are required to run the functions in this repo:
 
 ```r
 install.packages(c(
@@ -44,14 +44,15 @@ install.packages(c(
 ))
 ```
 
-## Getting started
-
-Every script locates its files with `here::i_am()`, so all paths are relative to the `code-SPFAM/` folder. Start R with the working directory set to `code-SPFAM/` (or any folder inside it) and source a script, for example:
+Afterwards, users are advised to start with the application to the coffee bean quality example:
 
 ```r
 setwd("path/to/code-SPFAM")
 source("applications/coffee-bean-visualisation.R")
 ```
+
+or alternative consider the simulation examples below.
+ 
 
 ## Simulation study (Section 5 and SM Section S3)
 
