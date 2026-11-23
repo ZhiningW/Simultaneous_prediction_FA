@@ -52,7 +52,7 @@ source("applications/coffee-bean-visualisation.R")
 ```
 
 or alternative consider the simulation examples below.
- 
+
 
 ## Simulation study (Section 5 and SM Section S3)
 
