@@ -44,7 +44,7 @@ Both model scripts use an intercept-only design, `B = 10,000` bootstrap samples,
 We refer to Section 6 of the manuscript for further details on the application and interpretation of the results.
 
 
-### Simulation study (Section 5)
+### Simulation study
 
 The main script `simulations/LVM_joint_parallel.R` runs `I = 1000` simulated datasets for one combination of sample size `n`, number of responses `p` and variance explained `VE`. These values are set at the top of the script, and in the manuscript we consider the following combinations:
 
@@ -74,6 +74,7 @@ The script produces:
 - `plots-manuscript/SPR_simulation_summary_<pmse_version>.pdf`, e.g., Figure 1 when `pmse_version = "G1"`.
 
 
+<!--
 ## RDS files
 
 ### Per-setting result files
@@ -93,7 +94,7 @@ Each folder holds 40 files, one per combination of `n`, `p` and `VE`. Each file 
 | `BS_coverage`, `MC_coverage`, `BO_coverage`, `CPR_coverage` | Coverage indicators (`TRUE`/`FALSE`) for each method in that replicate |
 | `cv_BS`, `cv_MC`, `cv_BO`, `cv_CPR` | Critical value of each method in that replicate, shared by all `L` targets |
 | `Volume_BS`, `Volume_MC`, `Volume_BO`, `Volume_CPR` | Volume of the prediction ellipse for target `l`: `pi * cv^2 * sqrt(det(PMSE))` |
-
+-->
 
 
 <!--
