@@ -57,10 +57,12 @@ VE <- 0.9   # variance explained: 0.3, 0.5, 0.7 or 0.9
 The remaining settings match Section 5 of the manuscript, namely a `m = 2` factor FA model, `q = 3` covariates, `B = 1000` bootstrap samples (`no.boot`), `S = 1000` Monte-Carlo samples and nominal level `1 - alpha = 0.95`. We refer to Section 5 of the manuscript for further details on the simulation design and the interpretation of the results. Note the simulations are run in parallel on `detectCores() - 1` workers.
 
 Additionally, the PMSE approximation is chosen via the `use_g2` in the call to `Get_PIs_joint()`. The two options available are:
-- `use_g2 = FALSE` -- This uses the leading term G1, with results provided in Figure 1 and SM Tables 1–2 of the manuscript, and leads to the results provided in the `"G1"` folder.
-- `use_g2 = TRUE` -- This uses the full PMSE (the default), including the G1 and G2 terms, with results provided in SM Tables 3–4 of the manuscript, and leads to the results provided in the `"G1plusG2"` folder. 
+- `use_g2 = FALSE` -- This uses the leading term G1, with results provided in Figure 1 and SM Tables 1–2 of the manuscript. Set `results_dir` to `"G1"` and the file name ending to `".rds"` at the bottom of the script, so the results are saved in the `simulations/G1/` folder.
+- `use_g2 = TRUE` -- This uses the full PMSE (the default), including the G1 and G2 terms, with results provided in SM Tables 3–4 of the manuscript. The results are saved in the `simulations/G1plusG2/` folder, with file names ending in `"g1g2.rds"`.
 
-Each run saves one RDS file (described below) and prints the run time together with a quick summary of the coverage and volumes.
+Each run saves one RDS file and prints the run time together with a quick summary of the coverage and volumes.
+
+**Simulation results.** This repository contains the simulation code only; the simulation result RDS files are not included. Running `simulations/LVM_joint_parallel.R` for each of the 40 combinations of `n`, `p` and `VE` creates the `simulations/G1/` and `simulations/G1plusG2/` folders and writes the result files into them.
 
 After running all 40 combinations of `n`, `p` and `VE`, the script `simulations/SPR_assess.R` then reads every result file in one of the `"G1"` or `"G1plusG2"` folder, and computes the three performance metrics of Section 5. Specifically,
 
@@ -135,8 +137,8 @@ code-SPFAM/
 ├── simulations/
 │   ├── LVM_joint_parallel.R             # Simulation study (Section 5), one setting per run
 │   ├── SPR_assess.R                     # ECP, AV and AVV summaries, Figure 1
-│   ├── G1/                              # Results using the leading PMSE term G1
-│   └── G1plusG2/                        # Results using the full PMSE G1 + G2
+│   ├── G1/                              # Created when running the simulations: results using the leading PMSE term G1
+│   └── G1plusG2/                        # Created when running the simulations: results using the full PMSE G1 + G2
 ├── applications/
 │   ├── Coffee_Qlty_By_Country.csv       # Coffee bean quality data (Section 6)
 │   ├── coffee-bean-visualisation.R      # Figure 2
